@@ -1,51 +1,24 @@
 #!/usr/bin/env bash
-
-action="$1"
-
+set -euo pipefail
+action="${1:-}"
 case "$action" in
-  shutdown)
-    notify-send "Shutdown" "System will power off in 3 seconds..."
-    sleep 3
-    if ! systemctl poweroff; then
-      notify-send "Shutdown" "Failed to shutdown" --urgency=critical
-    fi
-    ;;
-  reboot)
-    notify-send "Reboot" "System will reboot in 3 seconds..."
-    sleep 3
-    if ! systemctl reboot; then
-      notify-send "Reboot" "Failed to reboot" --urgency=critical
-    fi
-    ;;
-  suspend)
-    notify-send "Suspend" "Suspending system in 3 seconds..."
-    sleep 3
-    if ! systemctl suspend; then
-      notify-send "Suspend" "Failed to suspend" --urgency=critical
-    fi
-    ;;
-  hibernate)
-    notify-send "Hibernate" "Hibernating system in 3 seconds..."
-    sleep 3
-    if ! systemctl hibernate; then
-      notify-send "Hibernate" "Failed to hibernate" --urgency=critical
-    fi
-    ;;
-  logout)
-    notify-send "Logout" "Logging out in 3 seconds..."
-    sleep 3
-    if ! hyprctl dispatch exit; then
-      notify-send "Logout" "Failed to logout" --urgency=critical
-    fi
-    ;;
-  lock)
-    notify-send "Lock Screen" "Locking screen in 3 seconds..."
-    sleep 3
-    if ! hyprlock; then
-      notify-send "Lock Screen" "Failed to lock screen" --urgency=critical
-    fi
-    ;;
-  *)
-    notify-send "Power Menu" "Unknown action: $action" --urgency=critical
-    ;;
+  lock) exec loginctl lock-session ;;
+  suspend) exec systemctl suspend ;; # hypridle waits for session-lock acquisition
+  shutdown|reboot|logout)
+    choice="$(printf 'Cancel\nConfirm\n' | wofi --dmenu --prompt "$action" --width 360 --height 180)" || exit 0
+    [[ "$choice" == Confirm ]] || exit 0
+    case "$action" in
+      shutdown) exec systemctl poweroff ;;
+      reboot) exec systemctl reboot ;;
+      logout)
+        if systemctl --user is-active --quiet wayland-session@hyprland.desktop.target; then
+          exec uwsm stop
+        fi
+        if hyprctl version | head -1 | grep -q '0\.5[0-6]\.'; then
+          exec hyprctl dispatch exit
+        fi
+        exec hyprctl dispatch 'hl.dsp.exit()'
+        ;;
+    esac ;;
+  *) echo "Usage: $0 {lock|suspend|shutdown|reboot|logout}" >&2; exit 1 ;;
 esac

@@ -1,0 +1,384 @@
+{
+  "title": "Neovim keybindings",
+  "subtitle": "Your Python IDE, at a glance.",
+  "sections": [
+    {
+      "title": "Most Useful",
+      "accent": "lavender",
+      "entries": [
+        {
+          "keys": "Space ff",
+          "action": "Find files"
+        },
+        {
+          "keys": "Space fg",
+          "action": "Search project text"
+        },
+        {
+          "keys": "Space e",
+          "action": "File explorer"
+        },
+        {
+          "keys": "Space ca",
+          "action": "Code actions"
+        },
+        {
+          "keys": "Space cf",
+          "action": "Format code"
+        },
+        {
+          "keys": "Space tn",
+          "action": "Run nearest test"
+        }
+      ]
+    },
+    {
+      "title": "Find / Search",
+      "accent": "blue",
+      "entries": [
+        {
+          "keys": "Space fr",
+          "action": "Recent files"
+        },
+        {
+          "keys": "Space fb",
+          "action": "Open buffers"
+        },
+        {
+          "keys": "Space fG",
+          "action": "Git files"
+        },
+        {
+          "keys": "Space fs",
+          "action": "File symbols"
+        },
+        {
+          "keys": "Space fS",
+          "action": "Workspace symbols"
+        },
+        {
+          "keys": "Space fc",
+          "action": "Commands"
+        },
+        {
+          "keys": "Space fk",
+          "action": "Keymaps"
+        },
+        {
+          "keys": "Space fh",
+          "action": "Help"
+        }
+      ]
+    },
+    {
+      "title": "Explorer / Buffers",
+      "accent": "teal",
+      "entries": [
+        {
+          "keys": "Space Space",
+          "action": "Buffer picker"
+        },
+        {
+          "keys": "Space bn",
+          "action": "Next buffer"
+        },
+        {
+          "keys": "Space bp",
+          "action": "Previous buffer"
+        },
+        {
+          "keys": "Space bd",
+          "action": "Close buffer safely"
+        },
+        {
+          "keys": "Ctrl h/j/k/l",
+          "action": "Focus adjacent split"
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "accent": "peach",
+      "entries": [
+        {
+          "keys": "Space xx",
+          "action": "Workspace diagnostics"
+        },
+        {
+          "keys": "Space xd",
+          "action": "Line diagnostic popup"
+        },
+        {
+          "keys": "Space xq",
+          "action": "Diagnostic quickfix"
+        },
+        {
+          "keys": "[d / ]d",
+          "action": "Previous / next diagnostic"
+        }
+      ]
+    },
+    {
+      "title": "Code / LSP",
+      "accent": "blue",
+      "entries": [
+        {
+          "keys": "gd",
+          "action": "Go to definition"
+        },
+        {
+          "keys": "K",
+          "action": "Hover documentation"
+        },
+        {
+          "keys": "Space fR",
+          "action": "Find references"
+        },
+        {
+          "keys": "Space fi",
+          "action": "Find implementations"
+        },
+        {
+          "keys": "Space cr",
+          "action": "Rename symbol"
+        },
+        {
+          "keys": "Space co",
+          "action": "Organize imports"
+        },
+        {
+          "keys": "Space lk",
+          "action": "Signature help"
+        },
+        {
+          "keys": "Space lp",
+          "action": "Select Python interpreter"
+        },
+        {
+          "keys": "Space li",
+          "action": "Show Python interpreter"
+        }
+      ]
+    },
+    {
+      "title": "Git",
+      "accent": "green",
+      "entries": [
+        {
+          "keys": "Space gG",
+          "action": "Git status"
+        },
+        {
+          "keys": "Space gp",
+          "action": "Preview hunk"
+        },
+        {
+          "keys": "Space gs",
+          "action": "Stage hunk"
+        },
+        {
+          "keys": "Space gr",
+          "action": "Reset hunk"
+        },
+        {
+          "keys": "Space gb",
+          "action": "Blame current line"
+        },
+        {
+          "keys": "Space gd",
+          "action": "Diff against index"
+        },
+        {
+          "keys": "Space gS",
+          "action": "Stage buffer"
+        },
+        {
+          "keys": "Space gB",
+          "action": "Toggle inline blame"
+        },
+        {
+          "keys": "Space gc",
+          "action": "Browse commits"
+        },
+        {
+          "keys": "Space gg",
+          "action": "Lazygit \u00b7 if installed"
+        },
+        {
+          "keys": "[h / ]h",
+          "action": "Previous / next hunk"
+        }
+      ]
+    },
+    {
+      "title": "Debug",
+      "accent": "mauve",
+      "entries": [
+        {
+          "keys": "Space db",
+          "action": "Toggle breakpoint"
+        },
+        {
+          "keys": "Space dB",
+          "action": "Conditional breakpoint"
+        },
+        {
+          "keys": "Space dc",
+          "action": "Launch / continue"
+        },
+        {
+          "keys": "Space do",
+          "action": "Step over"
+        },
+        {
+          "keys": "Space di",
+          "action": "Step into"
+        },
+        {
+          "keys": "Space dO",
+          "action": "Step out"
+        },
+        {
+          "keys": "Space dt",
+          "action": "Terminate"
+        },
+        {
+          "keys": "Space dr",
+          "action": "Restart"
+        },
+        {
+          "keys": "Space du",
+          "action": "Debug UI / watches / stack"
+        },
+        {
+          "keys": "Space de",
+          "action": "Inspect expression"
+        },
+        {
+          "keys": "Space dn",
+          "action": "Debug nearest pytest"
+        }
+      ]
+    },
+    {
+      "title": "Tests",
+      "accent": "green",
+      "entries": [
+        {
+          "keys": "Space tf",
+          "action": "Run test file"
+        },
+        {
+          "keys": "Space ta",
+          "action": "Run project tests"
+        },
+        {
+          "keys": "Space tl",
+          "action": "Rerun last test"
+        },
+        {
+          "keys": "Space td",
+          "action": "Debug nearest test"
+        },
+        {
+          "keys": "Space to",
+          "action": "Test output"
+        },
+        {
+          "keys": "Space ts",
+          "action": "Test summary"
+        },
+        {
+          "keys": "Space tS",
+          "action": "Stop tests"
+        }
+      ]
+    },
+    {
+      "title": "Terminal / Editing",
+      "accent": "peach",
+      "entries": [
+        {
+          "keys": "Space ot",
+          "action": "Toggle floating terminal"
+        },
+        {
+          "keys": "Ctrl /",
+          "action": "Toggle terminal \u00b7 if supported"
+        },
+        {
+          "keys": "Esc Esc",
+          "action": "Terminal \u2192 editor mode"
+        },
+        {
+          "keys": "gcc",
+          "action": "Toggle line comment"
+        },
+        {
+          "keys": "gc + motion",
+          "action": "Comment region"
+        },
+        {
+          "keys": "sa / sd / sr",
+          "action": "Add / delete / replace surround"
+        },
+        {
+          "keys": "Space uf",
+          "action": "Toggle format on save"
+        }
+      ]
+    },
+    {
+      "title": "Completion / Snippets",
+      "accent": "teal",
+      "entries": [
+        {
+          "keys": "Ctrl Space",
+          "action": "Open completion / docs"
+        },
+        {
+          "keys": "Ctrl n / p",
+          "action": "Next / previous suggestion"
+        },
+        {
+          "keys": "Ctrl y",
+          "action": "Accept suggestion"
+        },
+        {
+          "keys": "Tab / Shift Tab",
+          "action": "Next / previous snippet field"
+        },
+        {
+          "keys": "def / test / main",
+          "action": "Python snippet triggers"
+        }
+      ]
+    },
+    {
+      "title": "Desktop",
+      "accent": "lavender",
+      "entries": [
+        {
+          "keys": "Super Alt N",
+          "action": "Open this reference"
+        },
+        {
+          "keys": "Super H",
+          "action": "Desktop keybinding menu"
+        },
+        {
+          "keys": "Super Return",
+          "action": "Open terminal"
+        },
+        {
+          "keys": "Super Space",
+          "action": "Launch applications"
+        },
+        {
+          "keys": "Super E",
+          "action": "File manager"
+        }
+      ]
+    }
+  ]
+}

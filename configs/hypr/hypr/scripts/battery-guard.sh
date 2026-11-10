@@ -31,7 +31,8 @@ while true; do
         "Brightness reduced to ${DIM_TO}%."
 
       if command -v brightnessctl >/dev/null 2>&1; then
-        brightnessctl -q set "${DIM_TO}%"
+        current="$(brightnessctl -m | awk -F, '{gsub(/%/, "", $4); print $4}')"
+        if (( current > DIM_TO )); then brightnessctl -q set "${DIM_TO}%"; fi
       fi
 
       : > "${STATE_FILE}"

@@ -11,7 +11,7 @@ window {
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  background-color: rgba(30, 30, 46, 0.85); /* Translucent mac-like base */
+  background-color: rgba(30, 30, 46, 0.96); /* Translucent mac-like base */
   color: #cdd6f4;
 }
 
@@ -28,12 +28,12 @@ window {
   border-radius: 8px;
   color: #cdd6f4;
   background-color: rgba(49, 50, 68, 0.6);
-  caret-color: #96d8ff;
-  outline: none;
+  caret-color: #89b4fa;
+  outline-width: 0;
 }
 
 #input:focus {
-  border-color: #96d8ff;
+  border-color: #89b4fa;
   background-color: rgba(49, 50, 68, 0.8);
 }
 
@@ -73,8 +73,8 @@ window {
 }
 
 #entry:selected {
-  background-color: rgba(255, 255, 255, 0.1); /* Soft highlight */
-  outline: none;
+  background-color: rgba(137, 180, 250, 0.22);
+  outline-width: 0;
 }
 
 #img:selected {

@@ -4,8 +4,8 @@ set -euo pipefail
 ACTION="${1:-}"
 
 case "${ACTION}" in
-  up) brightnessctl set +5% >/dev/null ;;
-  down) brightnessctl set 5%- >/dev/null ;;
+  up) brightnessctl --min-value=1 set +5% >/dev/null ;;
+  down) brightnessctl --min-value=1 set 5%- >/dev/null ;;
   *) exit 1 ;;
 esac
 

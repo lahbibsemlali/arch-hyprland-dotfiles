@@ -22,13 +22,5 @@
         <property name="label">Open Keybind Config</property>
       </object>
     </child>
-    <child>
-      <object class="GtkSeparatorMenuItem" id="separator3"/>
-    </child>
-    <child>
-      <object class="GtkMenuItem" id="snapshot">
-        <property name="label">Take Snapshot</property>
-      </object>
-    </child> 
   </object>
-</interface> 
+</interface>

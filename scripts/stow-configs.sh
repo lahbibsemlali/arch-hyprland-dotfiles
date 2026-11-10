@@ -24,7 +24,10 @@ for dir in */; do
   pkg="${dir%/}"
   if [[ "${pkg}" == "home" ]]; then
     echo "Linking ${pkg} into ${HOME}"
-    stow -v -R -t "${HOME}" "${pkg}"
+    stow -v -R --ignore='\.bak(\..*)?$' -t "${HOME}" "${pkg}"
+  elif [[ "${pkg}" == "session" ]]; then
+    echo "Linking ${pkg} into ~/.config without folding systemd drop-in directories"
+    stow -v -R --no-folding -t "${HOME}/.config" "${pkg}"
   else
     echo "Linking ${pkg} into ~/.config"
     stow -v -R -t "${HOME}/.config" "${pkg}"

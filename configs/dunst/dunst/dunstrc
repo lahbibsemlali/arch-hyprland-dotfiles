@@ -1,10 +1,11 @@
 [global]
+    enable_posix_regex = true
     monitor = 0
     follow = none
-    width = (220, 280)
-    height = (0, 80)
+    width = (280, 360)
+    height = (0, 180)
     origin = top-right
-    offset = (10, 46) # Lowered to accommodate waybar
+    offset = (12, 46) # Lowered to accommodate waybar
     scale = 0
     notification_limit = 6
 
@@ -15,7 +16,7 @@
     progress_bar_max_width = 220
     progress_bar_corner_radius = 5
 
-    transparency = 15
+    transparency = 5
     separator_height = 1
     padding = 12
     horizontal_padding = 12
@@ -28,7 +29,7 @@
     separator_color = frame
     sort = yes
     idle_threshold = 120
-    font = JetBrainsMono Nerd Font 12
+    font = JetBrainsMono Nerd Font 10
     line_height = 2
     markup = full
     format = "<b>%s</b>\n%b"
@@ -76,7 +77,7 @@
 
 # Nicer style for volume and brightness popups.
 [volume_brightness]
-    appname = "volume|brightness"
+    appname = "^(volume|brightness)$"
     highlight = "#89b4fa"
     timeout = 1
-    format = "%s  %p"
+    format = "%s"

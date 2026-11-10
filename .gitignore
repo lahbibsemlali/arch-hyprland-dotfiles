@@ -4,6 +4,10 @@
 *.tmp
 *.bak
 *.log
+.local-backups/
+__pycache__/
+*.bak.*
+private-env.zsh
 
 # Local wallpaper assets (do not push)
 wallpapers/*

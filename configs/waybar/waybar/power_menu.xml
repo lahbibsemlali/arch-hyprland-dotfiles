@@ -2,20 +2,17 @@
 <interface>
   <object class="GtkMenu" id="menu">
     <child>
+      <object class="GtkMenuItem" id="lock">
+        <property name="label">Lock</property>
+      </object>
+    </child>
+    <child>
       <object class="GtkMenuItem" id="suspend">
         <property name="label">Suspend</property>
       </object>
     </child>
     <child>
       <object class="GtkSeparatorMenuItem" id="separator1"/>
-    </child>
-    <child>
-      <object class="GtkMenuItem" id="hibernate">
-        <property name="label">Hibernate</property>
-      </object>
-    </child>
-    <child>
-      <object class="GtkSeparatorMenuItem" id="separator2"/>
     </child>
     <child>
       <object class="GtkMenuItem" id="shutdown">

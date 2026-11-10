@@ -1,5 +1,5 @@
-alias ls='eza --icons'
-alias ll='eza -lah --icons --git'
-alias lt='eza -T --level=2 --icons'
+alias ls='eza --icons=auto'
+alias ll='eza -lah --icons=auto --git'
+alias lt='eza -T --level=2 --icons=auto'
 alias cat='bat --style=plain'
 alias grep='rg'

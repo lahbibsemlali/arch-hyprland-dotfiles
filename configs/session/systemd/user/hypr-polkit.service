@@ -1,0 +1,17 @@
+[Unit]
+Description=Desktop authentication agent
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+# Qt 6.12's host-portal registration cannot inspect this non-dumpable agent.
+# The agent needs native polkit dialogs; other applications retain portal access.
+Environment=QT_NO_XDG_DESKTOP_PORTAL=1
+ExecStart=/usr/lib/polkit-kde-authentication-agent-1
+Restart=on-failure
+RestartSec=3
+Slice=session.slice
+
+[Install]
+WantedBy=graphical-session.target

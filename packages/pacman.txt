@@ -5,7 +5,6 @@ waybar
 wofi
 kitty
 dunst
-swaybg
 grim
 slurp
 wl-clipboard
@@ -26,7 +25,6 @@ ttf-jetbrains-mono-nerd
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
-noto-fonts-arabic
 otf-font-awesome
 git
 stow
@@ -42,3 +40,30 @@ fastfetch
 btop
 pacman-contrib
 alsa-utils
+networkmanager
+nm-connection-editor
+pipewire
+pipewire-pulse
+wireplumber
+qt5-wayland
+qt6-wayland
+xdg-desktop-portal-gtk
+xdg-utils
+xdg-user-dirs
+thunar
+thunar-volman
+tumbler
+gvfs
+adwaita-icon-theme
+adwaita-cursors
+python
+
+# Tumbler document/photo thumbnail plugins (missing libraries found in live logs)
+poppler-glib
+libgsf
+libopenraw
+libgepub
+
+# Shell aliases and the keybinding config editor
+ripgrep
+neovim

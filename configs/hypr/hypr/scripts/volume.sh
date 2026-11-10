@@ -11,20 +11,18 @@ case "${ACTION}" in
   *) exit 1 ;;
 esac
 
+# Microphone toggles must work even when there is no output sink.
+if [[ "$ACTION" == micmute ]]; then
+  state="$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@)"
+  label="Microphone on"
+  [[ "$state" != *"[MUTED]"* ]] || label="Microphone muted"
+  notify-send -a volume -r 9912 -h string:x-dunst-stack-tag:mic "$label"
+  exit 0
+fi
 SINK_VOL="$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
 SINK_MUTED="no"
 if [[ "${SINK_VOL}" == *"[MUTED]"* ]]; then
   SINK_MUTED="yes"
-fi
-
-if [[ "${ACTION}" == "micmute" ]]; then
-  MIC_STATE="$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@)"
-  if [[ "${MIC_STATE}" == *"[MUTED]"* ]]; then
-    notify-send -a "volume" -r 9912 -h string:x-dunst-stack-tag:mic "🎙 OFF"
-  else
-    notify-send -a "volume" -r 9912 -h string:x-dunst-stack-tag:mic "🎙 ON"
-  fi
-  exit 0
 fi
 
 if [[ "${SINK_MUTED}" == "yes" ]]; then

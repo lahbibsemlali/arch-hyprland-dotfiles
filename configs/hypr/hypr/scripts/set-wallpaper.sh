@@ -1,62 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-if [[ $# -lt 1 ]]; then
-  echo "Usage: $0 /absolute/path/to/wallpaper"
-  exit 1
-fi
-
-IMAGE="$1"
-
-if [[ ! -f "${IMAGE}" ]]; then
-  echo "File not found: ${IMAGE}"
-  exit 1
-fi
-
-CONF="${HOME}/.config/hypr/hyprpaper.conf"
-
-# Build explicit wallpaper lines per monitor for better compatibility.
-mapfile -t MONITORS < <(hyprctl monitors 2>/dev/null | rg '^Monitor ' | awk '{print $2}')
-
-{
-  echo "# Managed by set-wallpaper.sh"
-  echo "ipc = on"
-  echo "splash = false"
-  echo
-  if [[ "${#MONITORS[@]}" -gt 0 ]]; then
-    for mon in "${MONITORS[@]}"; do
-      cat <<EOF
-wallpaper {
-    monitor = ${mon}
-    path = ${IMAGE}
-    fit_mode = cover
-}
-
-EOF
-    done
-  else
-    cat <<EOF
-wallpaper {
-    monitor =
-    path = ${IMAGE}
-    fit_mode = cover
-}
-
-EOF
-  fi
-} > "${CONF}"
-
-# Ensure hyprpaper is running with the current config.
-if ! pgrep -x hyprpaper >/dev/null 2>&1; then
-  hyprpaper -c "${CONF}" >/dev/null 2>&1 &
-  sleep 0.4
-fi
-
-# Apply immediately via IPC using current hyprpaper syntax.
-if [[ "${#MONITORS[@]}" -gt 0 ]]; then
-  for mon in "${MONITORS[@]}"; do
-    hyprctl hyprpaper wallpaper "${mon}, ${IMAGE}, cover" >/dev/null
-  done
-else
-  hyprctl hyprpaper wallpaper ", ${IMAGE}, cover" >/dev/null
+[[ $# == 1 && -f "$1" ]] || { echo "Usage: $0 /path/to/image" >&2; exit 1; }
+image="$(realpath -- "$1")"
+# hyprpaper's IPC uses commas; newlines are not valid config values.
+[[ "$image" != *','* && "$image" != *$'\n'* ]] || { echo "Unsupported comma/newline in image path" >&2; exit 1; }
+state="${XDG_STATE_HOME:-$HOME/.local/state}/hypr"
+mkdir -p "$state"
+temporary="$(mktemp -d "$state/.wallpaper.XXXXXX")"
+trap 'rm -rf -- "$temporary"' EXIT
+ln -s -- "$image" "$temporary/wallpaper"
+mv -Tf -- "$temporary/wallpaper" "$state/wallpaper"
+# A stable path keeps the repository config unchanged and survives hotplug/restart.
+if pgrep -u "$(id -u)" -x hyprpaper >/dev/null; then
+  hyprctl hyprpaper wallpaper ", $image, cover" >/dev/null
+  while IFS= read -r monitor; do
+    hyprctl hyprpaper wallpaper "$monitor, $image, cover" >/dev/null
+  done < <(hyprctl -j monitors | python3 -c 'import json,sys; print("\n".join(m["name"] for m in json.load(sys.stdin)))')
 fi

@@ -18,11 +18,13 @@ Refactored for maintainability, fast startup, and GNU Stow compatibility.
 - Hyprland, Waybar, Wofi, Kitty, Dunst, Cursor configs (Modularized)
 - Shell setup (`zsh`, `eza`, `fzf`, `zoxide`, `fastfetch`) (Split into aliases, exports, options, plugins)
 - Wallpaper curation and rotation scripts
+- Systemd user services (Waybar, wallpaper, idle/lock integration, clipboard, battery, network and polkit)
 
 ## Repository Structure
 
 - `configs/` symlinked to `~/.config` via stow (e.g. `configs/hypr/hypr` -> `~/.config/hypr`)
 - `configs/home/` symlinked to `~` (for dotfiles like `.zshrc`)
+- `configs/session/systemd/user/` session services and drop-ins
 - `packages/` package lists used by install scripts
 - `scripts/` bootstrap and utility scripts
 - `wallpapers/` local wallpaper library (images ignored by git)
@@ -43,6 +45,12 @@ bash scripts/bootstrap.sh
 - `scripts/setup-shell.sh` set default shell to zsh safely.
 - `scripts/install-dev-tools.sh` install Docker/Node/Python/neovim + kickstart.nvim bootstrap.
 - `scripts/import-dharmx-walls.sh` import curated wallpaper subsets.
+
+## Waybar
+
+- **Weather:** Open-Meteo, every 10 minutes. Benguerir is the default; click to choose Benguerir, Casablanca, Agadir, or optional IP location. Offline failures show a clear fallback.
+- **Idle Inhibitor:** The native presentation-mode button pauses automatic idle lock/sleep during meetings. Manual lock and suspend remain available.
+- **Systemd Services:** One owner per daemon, tied to `graphical-session.target`. Hyprland 0.57 starts this target itself; UWSM also works. Waybar is started by `session-start.sh` after importing the new display environment, so `waybar.service` is intentionally **disabled** for early target startup. The hook clears a previous login’s start-limit failure. Systemd drop-in directories are deployed with Stow `--no-folding`.
 
 ## Wallpapers
 
@@ -69,6 +77,23 @@ PER_CATEGORY=4 bash scripts/import-dharmx-walls.sh
 - Keep all changes in this repo, then run `scripts/stow-configs.sh`.
 - Scripts are designed to be idempotent and run safely multiple times.
 
+
+## October 2026 compatibility
+
+Hyprland **0.57+** loads `configs/hypr/hypr/hyprland.lua` and the focused modules in `desktop/`. The `.conf` compositor files remain only for the pre-upgrade 0.56 session’s reload path. Edit Lua for future sessions. Hyprpaper, hypridle and hyprlock still use their own `.conf` format.
+
+Apply new desktop links/theme settings with `bash scripts/setup-desktop.sh`. Log out and back in when ready to start the installed compositor version; a reload does not replace the running binary. The setup script never logs you out.
+
+Useful shortcuts: `SUPER+H` help, `SUPER+CTRL+H` focus left, `SUPER+SHIFT+V` floating, `SUPER+F` maximize, `SUPER+SHIFT+F` fullscreen, `SUPER+S` scratch workspace, `SUPER+CTRL+arrows` resize, `SUPER+ALT+W` hide/show bar. The power menu confirms logout/reboot/shutdown.
+
+Wallpaper selection lives at `~/.local/state/hypr/wallpaper`; changing it does not edit tracked config. Empty wallpaper libraries fall back to a bundled Mocha background. GTK uses native Adwaita dark; Qt 5/6 use their installed GTK3 theme plugins. No global DPI multiplier is applied. Kitty uses `remember_window_size no` so a previous maximized window is not restored by `SUPER+Return`; Hyprland still tiles normal terminals.
+
+Shell credentials are loaded from the private machine-local file `~/.local/share/dotfiles/private-env.zsh`, outside the Stow tree. Never add credentials to the repository.
+
+Validation: `python3 -m unittest discover -s tests -v` and `Hyprland --verify-config -c "$PWD/configs/hypr/hypr/hyprland.lua"`.
+
+See the [full audit, versions, verification evidence and remaining manual checks](docs/audit/2026-11-02-hyprland.md).
+
 ## Credits
 
-Waybar configuration in `configs/waybar/waybar/` (including `config.jsonc`, `style.css`, XML menus, and `scripts/`) comes from [Firstp1ck/Hyprland-Simple-Setup](https://github.com/Firstp1ck/Hyprland-Simple-Setup) (GPL-3.0). That project expects a larger stack (extra Hyprland scripts, optional tools such as `wlogout`, SwayNC, `waybar-module-pacman-updates`, Razer/LM Studio helpers, etc.); adjust paths and install missing pieces if something does not load.
+Waybar configuration in `configs/waybar/waybar/` (including `config.jsonc`, `style.css`, XML menus, and `scripts/`) comes from [Firstp1ck/Hyprland-Simple-Setup](https://github.com/Firstp1ck/Hyprland-Simple-Setup) (GPL-3.0). The modules and helpers have been adapted to this repository’s desktop stack.

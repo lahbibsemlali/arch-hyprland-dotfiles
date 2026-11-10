@@ -1,0 +1,27 @@
+/* Catppuccin Mocha — scoped to this application. */
+window { background-color: transparent; }
+#backdrop { background-color: rgba(17, 17, 27, 0.65); }
+#sheet { background: #1e1e2e; color: #cdd6f4; border: 1px solid #45475a;
+  border-radius: 22px; padding: 28px; font-family: "Noto Sans", sans-serif; font-size: 13px; }
+#eyebrow { color: #b4befe; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+#title { color: #cdd6f4; font-size: 30px; font-weight: 700; }
+#subtitle, #footer, #count { color: #a6adc8; }
+#subtitle { font-size: 13px; }
+#close { background: #313244; color: #bac2de; border: 0; border-radius: 12px;
+  box-shadow: none; padding: 8px 12px; min-width: 18px; }
+#close:hover { background: #45475a; color: #cdd6f4; }
+#search { background: #181825; color: #cdd6f4; border: 1px solid #45475a;
+  border-radius: 12px; padding: 11px 15px; box-shadow: none; caret-color: #b4befe; }
+#search:focus { border-color: #b4befe; }
+#section { background: #242436; border: 1px solid #313244; border-radius: 14px; padding: 15px; }
+.section-title { font-size: 13px; font-weight: 700; margin-bottom: 9px; }
+.lavender { color: #b4befe; } .blue { color: #89b4fa; } .teal { color: #94e2d5; }
+.peach { color: #fab387; } .green { color: #a6e3a1; } .mauve { color: #cba6f7; }
+.keycap { font-family: "JetBrainsMono Nerd Font", monospace; font-size: 11px;
+  color: #cdd6f4; background: #313244; border: 1px solid #45475a;
+  border-radius: 6px; padding: 4px 7px; }
+.action { color: #bac2de; font-size: 12px; }
+#footer { font-size: 11px; padding-top: 5px; }
+#empty { color: #a6adc8; font-size: 16px; padding: 30px; }
+scrollbar { background: transparent; border: none; }
+scrollbar slider { background: #45475a; border-radius: 8px; min-width: 4px; min-height: 35px; }

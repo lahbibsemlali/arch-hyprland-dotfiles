@@ -1,5 +1,2 @@
-#!/usr/bin/env bash
-BROWSER="zen-browser"
-WEATHER_LOCATION_URL="${WEATHER_LOCATION_URL:-https://www.meteoschweiz.admin.ch/lokalprognose/zuerich/8001.html#forecast-tab=weekly-overview}"
-
-$BROWSER "$WEATHER_LOCATION_URL"
+#!/usr/bin/env sh
+exec xdg-open "${WEATHER_LOCATION_URL:-https://open-meteo.com/}"

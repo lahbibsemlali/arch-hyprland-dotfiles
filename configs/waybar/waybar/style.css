@@ -1,93 +1,61 @@
-@define-color primary #96d8ff;
-@define-color background rgba(30, 30, 46, 0.75); /* Mac-like dark translucency */
+@define-color accent #89b4fa;
+@define-color base #1e1e2e;
+@define-color text #cdd6f4;
+@define-color muted #a6adc8;
+@define-color surface #313244;
 
 * {
-  font-family: "JetBrainsMono Nerd Font";
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13px;
   min-height: 0;
   border: none;
   border-radius: 0;
 }
-
 window#waybar {
-  background: @background;
-  color: #cdd6f4;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle bottom border */
+  background: rgba(30, 30, 46, 0.94);
+  color: @text;
+  border-bottom: 1px solid #45475a;
 }
-
-tooltip {
-  background: rgba(30, 30, 46, 0.95);
+tooltip, menu {
+  background: @base;
+  color: @text;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #45475a;
 }
-
-menu {
-  background: rgba(30, 30, 46, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+tooltip label { padding: 6px; color: @text; }
+menu menuitem { background: transparent; padding: 6px 10px; }
+menu menuitem:hover { background: @surface; }
+#workspaces, #window, #tray, #clock, #battery, #pulseaudio, #network,
+#bluetooth, #backlight, #custom-menu, #custom-power, #custom-updates,
+#custom-weather, #idle_inhibitor {
+  padding: 0 7px;
+  margin: 2px 0;
   border-radius: 8px;
+  color: @text;
 }
-menu menuitem {
-  background: transparent;
-}
-menu menuitem:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Module containers */
-#workspaces,
-#window,
-#tray,
-#clock,
-#battery,
-#pulseaudio,
-#network,
-#bluetooth,
-#backlight,
-#custom-menu,
-#custom-power,
-#custom-updates {
-  background: transparent;
-  padding: 0 10px;
-  margin: 0;
-  color: #cdd6f4;
-}
-
-/* Specific module tweaks */
-#custom-menu {
-  font-size: 18px; /* Slightly larger logo */
-  padding-left: 15px;
-  padding-right: 15px;
-}
-
-#window {
-  font-weight: bold;
-}
-
+#custom-menu { font-size: 18px; padding: 0 12px; color: @accent; }
+#window { color: @muted; }
+#workspaces { padding: 0 2px; }
 #workspaces button {
-  color: rgba(255, 255, 255, 0.4);
-  padding: 0 4px;
+  min-width: 22px;
+  padding: 0 3px;
+  margin: 2px 1px;
+  color: @muted;
   background: transparent;
-}
-
-#workspaces button.active {
-  color: #cdd6f4;
-}
-
-#workspaces button:hover {
-  color: @primary;
-  background: transparent;
+  border-radius: 6px;
   box-shadow: none;
+  text-shadow: none;
 }
-
-#custom-power {
-  padding-right: 15px;
-}
-
-#battery.warning {
-  color: #f9e2af;
-}
-
-#battery.critical {
-  color: #f38ba8;
-}
+#workspaces button.active { color: @base; background: @accent; font-weight: bold; }
+#workspaces button.urgent { color: @base; background: #f38ba8; }
+#workspaces button:hover { color: @text; background: #45475a; }
+#workspaces button.active:hover { color: @base; background: #b4befe; }
+#custom-menu:hover, #custom-power:hover, #clock:hover, #pulseaudio:hover,
+#network:hover, #bluetooth:hover, #backlight:hover, #idle_inhibitor:hover,
+#custom-updates:hover { background: @surface; }
+#custom-power { padding-right: 12px; }
+#battery.warning, #idle_inhibitor.activated { color: #f9e2af; }
+#battery.critical:not(.charging), #network.disconnected { color: #f38ba8; }
+#battery.charging { color: #a6e3a1; }
+#pulseaudio.muted, #bluetooth.off, #custom-weather.unavailable { color: @muted; }
