@@ -5,11 +5,13 @@ Refactored for maintainability, fast startup, and GNU Stow compatibility.
 
 ## Preview
 
-![Wofi Launcher](assets/wofi-preview.png)
-*Wofi application launcher with Waybar*
+![Wofi application launcher centered on the Hyprland desktop](assets/wofi-preview.png)
+*Wofi application launcher with Waybar.*
 
-![Btop System Monitor](assets/btop-preview.png)
-*Btop++ system monitor with resource graphs*
+![btop system monitor running in Kitty on the Hyprland desktop](assets/btop-preview.png)
+*btop in Kitty showing CPU, memory, and processes.*
+
+The previews use `nord-shanghai.png` from the [D3Ext wallpaper gallery](https://github.com/D3Ext/aesthetic-wallpapers/blob/main/pages/Page8.md).
 
 ## What This Repo Manages
 
