@@ -2,7 +2,10 @@
 set -euo pipefail
 script_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 state="${XDG_STATE_HOME:-$HOME/.local/state}/hypr/wallpaper"
-candidates=("${WALLPAPER_DIR:-$HOME/Pictures/Wallpapers}" "$script_dir/../../../../wallpapers" "$HOME/.config/hypr/wallpapers")
+repo_wallpapers="$script_dir/../../../../wallpapers"
+candidates=("${WALLPAPER_DIR:-$repo_wallpapers/aesthetic-wallpapers}")
+[[ -n "${WALLPAPER_DIR:-}" ]] || candidates+=("$HOME/Pictures/Wallpapers")
+candidates+=("$repo_wallpapers" "$HOME/.config/hypr/wallpapers")
 images=()
 for directory in "${candidates[@]}"; do
   [[ -d "$directory" ]] || continue

@@ -1,0 +1,9 @@
+[Unit]
+Description=Pick a random Hyprland wallpaper
+Requisite=hyprpaper.service
+After=hyprpaper.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/scripts/set-random-wallpaper.sh --quiet
+Slice=session.slice

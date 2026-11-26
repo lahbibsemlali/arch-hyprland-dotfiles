@@ -65,10 +65,13 @@ PER_CATEGORY=4 bash scripts/import-dharmx-walls.sh
 
 ### Set and rotate wallpapers
 
+When `wallpapers/aesthetic-wallpapers/` contains images, the random wallpaper shortcut uses that local collection by default. Its source is the [D3Ext wallpaper gallery](https://github.com/D3Ext/aesthetic-wallpapers). Set `WALLPAPER_DIR` to use a different collection.
+
 - Set a specific wallpaper:
   - `~/.config/hypr/scripts/set-wallpaper.sh /absolute/path/to/image.jpg`
 - Set a random wallpaper:
   - `~/.config/hypr/scripts/set-random-wallpaper.sh`
+- The wallpaper changes automatically every minute while Hyprpaper is running.
 - Keybind:
   - `SUPER + SHIFT + W` picks a random wallpaper
 
