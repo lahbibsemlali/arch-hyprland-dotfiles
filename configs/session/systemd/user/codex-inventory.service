@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh the Codex inventory in my-dotfiles
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/my-dotfiles
+ExecStart=/usr/bin/python3 %h/my-dotfiles/scripts/sync-codex.py

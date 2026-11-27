@@ -48,6 +48,29 @@ bash scripts/bootstrap.sh
 - `scripts/install-dev-tools.sh` install Docker/Node/Python/neovim + kickstart.nvim bootstrap.
 - `scripts/import-dharmx-walls.sh` import curated wallpaper subsets.
 
+## Codex sync
+
+From a checkout at `~/my-dotfiles`, run `python3 scripts/sync-codex.py` with Python 3.11 or newer. It writes `codex/inventory.json` with user skill names, configured plugin and marketplace names, MCP server names, model defaults, and which commands from `packages/codex-tools.txt` are available. Add a command to that list when you adopt a new standalone CLI. Built-in and account-managed tools may be available even when absent from the local config.
+
+To refresh the inventory every five minutes on Linux, run from the repo root:
+
+```bash
+systemctl --user link "$PWD/configs/session/systemd/user/codex-inventory.service"
+systemctl --user enable --now "$PWD/configs/session/systemd/user/codex-inventory.timer"
+systemctl --user start codex-inventory.service
+systemctl --user list-timers codex-inventory.timer
+```
+
+The script only updates the local file when the inventory changes. Review the inventory before committing it, especially if you use private plugin or server names. Use `systemctl --user disable --now codex-inventory.timer` to stop the automatic refresh.
+
+For file contents you want to keep in Git, use the existing Stow `home` package. Keep reviewed copies of your global instructions in `configs/home/.codex/AGENTS.md` and personal skills in `configs/home/.agents/skills/<name>/` or `configs/home/.codex/skills/<name>/`. Back up the original files, then preview the links with:
+
+```bash
+stow --simulate -v --no-folding --dir=configs --target="$HOME" home
+```
+
+Move existing files that conflict to your private backup before running the same command without `--simulate`. Leave Codex's live config and credentials in the home directory. On a new laptop, use the inventory to reinstall plugins, skills, and tools, then reconnect the accounts. Recreate MCP settings from their providers' setup instructions.
+
 ## Waybar
 
 - **Weather:** Open-Meteo, every 10 minutes. Benguerir is the default; click to choose Benguerir, Casablanca, Agadir, or optional IP location. Offline failures show a clear fallback.

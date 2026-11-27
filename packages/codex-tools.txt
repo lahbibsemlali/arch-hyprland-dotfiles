@@ -1,0 +1,17 @@
+# Command names to check on this machine. Add a line when you adopt a new CLI.
+adb
+agent-device
+bun
+codex
+docker
+eas
+gh
+git
+java
+maestro
+node
+npm
+pnpm
+python3
+uv
+uvx
