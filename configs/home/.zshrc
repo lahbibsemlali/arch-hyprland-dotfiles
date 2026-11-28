@@ -27,14 +27,6 @@ if [[ -s "$NVM_DIR/bash_completion" ]]; then
   source "$NVM_DIR/bash_completion"
 fi
 
-# Claude Code routing via OmniRoute
-export CLAUDE_CONFIG_DIR="$HOME/.claude-omniroute"
-export ANTHROPIC_BASE_URL="http://localhost:20128/v1"
-export ANTHROPIC_API_KEY=""
-export ANTHROPIC_MODEL="static-best-coding[1m]"
-# export ANTHROPIC_MODEL="auto/coding[1m]"
-
-
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
 # <<< grok installer <<<
